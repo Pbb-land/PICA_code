@@ -1,0 +1,162 @@
+workspace: 'exp/actors_hq/A8'
+
+sh_degree: 0
+max_iters: 100000
+
+data:
+    data_type: 'actor'
+    obj: 'A8'
+    data_root: './Data/actorshq/Actor08/Sequence1'
+    scale: '4x'
+    start_frame: 63
+    n_train: 200
+    n_test: 200
+    n_hood_test: 1430
+    downscale: 1
+    cloth_mesh: 'assets/clothes_template/a8_simp1202.obj'
+    under_mesh: ''
+    body_under_area: ''
+    hair_mesh: ''
+    on_gpu: True
+    Body_model: 'SMPLX'
+    SMPLX_type: 'NEUTRAL'
+    mod8: False
+train:
+    bg: 1
+    train_view: [5,6,7,8,21,22,23,24,37,38,39,40,53,54,55,56,77,78,79,80,93,94,95,96,109,110,112,126,127,128,132,135,136,140,143,144,148,151,152,159,160]
+    pose_kick_in_iter: 3000
+    prune_cloth_stage: 0
+    weight_kick_in_iter: 3000
+loss:
+    normal_perceptual_weight: 0.0
+    mse_weight: 10.00
+    ssim_weight: 10.0
+    mask_weight: 0
+    parsing_weight: 20
+    reg_weight: 10
+    lpips_kick_in_iter: 0
+    lpips_end_iter: 400000
+    lpips_weight: 10.0
+    dis_weight: 100.00
+    smooth_weight: 0.0
+    # mesh_laplacian_weight: 640.
+    # mesh_normal_weight: 1.6
+    mesh_laplacian_weight: 500.
+    mesh_normal_weight: 5
+    collision_weight: 1000.
+    scaling_weight: 0.0
+    opac_weight: 0.1
+    surf_weight: 0.05
+    surf_kick_in_iter: 7000
+    opac_kick_in_iter: 1000
+    shadow_reg_weight: 0.0
+test: 
+    # test_view: [5,6,7,8,21,22,23,24,37,38,39,40,53,54,55,56,77,78,79,80,93,94,95,96,109,110,112,126,127,128,132,135,136,139,140,143,144,147,148,151,152,155, 156, 159,160]
+    test_view: [127]
+    only_cloth: False
+    export_mesh: True
+
+Gaussian:
+    upsample_iter: 1
+    color_net: True
+    use_dir: False
+    use_pose_cond: False
+    use_appcode: False
+    color_feature_size: 3
+    appcode_size: 16
+    depth: 2
+    width: 256
+    pose_size: 24
+    delay_opt: True
+    start_iter: 25000
+    end_iter: 30000
+# render:
+  
+shadow_module:
+    net: 'unet'
+    layers: 4
+    map: 'render'
+    kick_in_iter: 50000
+    name: 'basic'
+    type: 1
+    condition_code_size: 162
+    mlp_width: 128
+    mlp_depth: 3
+    skips: [ 4 ]
+    multires: 6       # log2 of max freq for positional encoding (3D location)
+    i_embed: 0        # set 0 for default positional encoding, -1 for none
+
+
+dfm_net:
+    use_dfm_net: True
+    nerfy_mode: False
+    time_cond: True
+    kick_in_iter: 3000
+    depth: 3
+    width: 512
+    time_noise: False
+    time_noise_iter_threshold: 0
+
+
+dfm_net:
+    use_dfm_net: True
+    nerfy_mode: False
+    time_cond: True
+    kick_in_iter: 3000
+    depth: 3
+    width: 512
+    time_noise: False
+    time_noise_iter_threshold: 0
+
+
+hood: 
+    drop_hand: True
+    replace_arm: False
+    replace_leg: False
+    drive_by_smplx: False
+    obstacle_deplace: 0.01
+    # overwrite_coff: [5.1099,  0.8538,  0.9313,  0.8518]
+    cfg_path: "/nas_ssd/pbb/PICA/ContourCraft/configs/contourcraft.yaml"
+    model_path: '/nas_ssd/pbb/PICA/assets/hood_data/trained_models/ccraft.pth'
+    # cfg_path: "assets/hood.yaml"
+    # model_path: "assets/hood_data/trained_models/hood_model0421.pth"
+    pinned_path: 'assets/pinned_list/A81204.npy'
+    under_pinned_path: ''
+    n_coarse_levels: 4
+  
+    max_step_num: 1
+
+    density: 0.20022
+    lame_mu: 23600.0
+    lame_lambda: 44400
+    bending_coeff: 3.962e-05
+    lame_mu_min: 15909
+    lame_mu_max: 63636
+    lame_lambda_min: 3535.414406069427
+    lame_lambda_max: 93333.73508005822
+    bending_coeff_min: 6.370782056371576e-08
+    bending_coeff_max: 0.0013139737991266374
+    density_min: 4.34e-2
+    density_max: 0.7
+densify_grad_threshold: 0.0002
+
+
+time_feature_lenth: 128
+position_lr_init :  0.0001
+position_lr_final :  0.000001
+position_lr_delay_mult :  0.01
+
+feature_lr :  0.0025
+opacity_lr :  0.05
+scaling_lr :  0.005
+rotation_lr :  0.001
+cond_lr:  0.0001
+dfm_net_lr:  0.0001
+pose_lr: 0.00000
+pose_refine_lr :  0.00005
+lbs_offset_lr :  0.00005
+color_net_lr:  0.0001
+bary_coord_lr: 0.001
+shadow_lr: 5e-4
+normal_deplace_lr: 1e-4
+hood_model_lr: 5e-5
